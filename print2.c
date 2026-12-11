@@ -23,12 +23,12 @@ static size_t	put_signed(unsigned int u)
 	return (len + 1);
 }
 
-size_t	print_uint(va_list list)
+size_t	print_uint(va_list *list)
 {
 	unsigned int	nbr;
 	size_t			len;
 
-	nbr = va_arg(list, unsigned int);
+	nbr = va_arg(*list, unsigned int);
 	len = put_signed(nbr);
 	return (len);
 }

@@ -22,12 +22,12 @@
 int		ft_printf(const char *str, ...);
 size_t	nbrlen(long n);
 char	*ft_itoa(int n);
-size_t	print_char(va_list list);
-size_t	print_int(va_list list);
-size_t	print_str(va_list list);
-size_t	print_hex(va_list list, int x);
-size_t	print_voidp(va_list list);
-size_t	print_uint(va_list list);
+size_t	print_char(va_list *list);
+size_t	print_int(va_list *list);
+size_t	print_str(va_list *list);
+size_t	print_hex(va_list *list, int x);
+size_t	print_voidp(va_list *list);
+size_t	print_uint(va_list *list);
 size_t	char_to_hex(unsigned long long n, const char *x_digits);
 size_t	ft_putchar(char c);
 void	ft_putstr(const char *s);

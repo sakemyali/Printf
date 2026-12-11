@@ -12,32 +12,32 @@
 
 #include "ft_printf.h"
 
-size_t	print_char(va_list list)
+size_t	print_char(va_list *list)
 {
 	int		c;
 
-	c = va_arg(list, int);
+	c = va_arg(*list, int);
 	ft_putchar((char)c);
 	return (1);
 }
 
-size_t	print_int(va_list list)
+size_t	print_int(va_list *list)
 {
 	int		n;
 	size_t	len;
 
-	n = (va_arg(list, int));
+	n = (va_arg(*list, int));
 	ft_putnbr(n);
 	len = nbrlen(n);
 	return (len);
 }
 
-size_t	print_str(va_list list)
+size_t	print_str(va_list *list)
 {
 	char	*str;
 	size_t	len;
 
-	str = va_arg(list, char *);
+	str = va_arg(*list, char *);
 	if (!str)
 		str = "(null)";
 	ft_putstr(str);
@@ -45,13 +45,13 @@ size_t	print_str(va_list list)
 	return (len);
 }
 
-size_t	print_voidp(va_list list)
+size_t	print_voidp(va_list *list)
 {
 	void				*mem;
 	unsigned long long	ull_mem;
 	size_t				len;
 
-	mem = va_arg(list, void *);
+	mem = va_arg(*list, void *);
 	if (!mem)
 	{
 		ft_putstr("(nil)");
@@ -63,7 +63,7 @@ size_t	print_voidp(va_list list)
 	return (2 + len);
 }
 
-size_t	print_hex(va_list list, const int x)
+size_t	print_hex(va_list *list, const int x)
 {
 	const char		*x_digits;
 	const char		*bigx_digits;
@@ -73,7 +73,7 @@ size_t	print_hex(va_list list, const int x)
 	len = 0;
 	x_digits = "0123456789abcdef";
 	bigx_digits = "0123456789ABCDEF";
-	nbr = va_arg(list, unsigned int);
+	nbr = va_arg(*list, unsigned int);
 	if (x == 0)
 		len = char_to_hex(nbr, x_digits);
 	else

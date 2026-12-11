@@ -38,7 +38,3 @@ Put the example in a `main` function in `main.c`, with `<stdio.h>`, `<limits.h>`
 make
 cc -Wall -Wextra -Werror main.c libftprintf.a
 ```
-
-## Platform note
-
-Works on x86-64 Linux, not on arm64 macOS. `getformattype` passes the `va_list` by value to each printer. On x86-64 that hands over a pointer to the caller's list; on arm64 macOS each printer gets its own copy, so `ft_printf("%d %d %d\n", 1, 2, 3)` prints `1 1 1`, and a `%s` after another conversion can crash when the reused argument is not a valid string pointer.

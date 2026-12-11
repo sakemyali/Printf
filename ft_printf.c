@@ -12,7 +12,7 @@
 
 #include "ft_printf.h"
 
-static size_t	getformattype(const char c, va_list list)
+static size_t	getformattype(const char c, va_list *list)
 {
 	if (c == 'c')
 		return (print_char(list));
@@ -37,7 +37,7 @@ static size_t	getformattype(const char c, va_list list)
 		return (0);
 }
 
-static size_t	parsing(const char *str, va_list list)
+static size_t	parsing(const char *str, va_list *list)
 {
 	size_t	i;
 	size_t	total_len;
@@ -72,7 +72,7 @@ int	ft_printf(const char *str, ...)
 		return (0);
 	total_len = 0;
 	va_start(list, str);
-	total_len = parsing(str, list);
+	total_len = parsing(str, &list);
 	va_end(list);
 	return ((int)total_len);
 }
